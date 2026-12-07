@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearDark+</title>
+  <meta name="description" content="ClearDark+ — a translucent clear dark glass theme for Discord (BetterDiscord).">
+  <style>
+    :root {
+      --accent: #618098;
+      --accent-hover: #8199ad;
+      --text: #eef0f3;
+      --muted: #b4b9c2;
+      --card: rgba(10, 12, 16, 0.55);
+      --edge: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "gg sans", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: #0b0d10 url("assets/images/Samurai.jpeg") center / cover fixed no-repeat;
+      display: flex;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: -1;
+    }
+    main {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-radius: 18px;
+      box-shadow: inset 0 0 0 1px var(--edge), inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.35), 0 20px 50px rgba(0, 0, 0, 0.45);
+      padding: 40px clamp(20px, 5vw, 48px);
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(2rem, 5vw, 2.8rem); letter-spacing: -0.02em; }
+    .tagline { margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
+    h2 { font-size: 1.1rem; margin: 32px 0 12px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    a.btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      transition: background-color 150ms ease;
+    }
+    a.btn:hover { background: var(--accent-hover); }
+    a.btn.ghost { background: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px var(--edge); }
+    a.btn.ghost:hover { background: rgba(255, 255, 255, 0.14); }
+    ol { margin: 0; padding-left: 1.2rem; line-height: 1.7; color: var(--muted); }
+    ol strong { color: var(--text); }
+    code {
+      font-family: Consolas, "Liberation Mono", Menlo, monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      word-break: break-all;
+    }
+    img.preview {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 12px;
+      box-shadow: inset 0 0 0 1px var(--edge), 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; }
+    footer a { color: var(--accent-hover); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ClearDark+</h1>
+    <p class="tagline">A translucent, clear dark glass theme for Discord — sleek, luminous and full of life.</p>
+
+    <div class="buttons">
+      <a class="btn" href="themes/ClearDark-Plus.theme.css" download>Download ClearDark+</a>
+      <a class="btn ghost" href="themes/Pok%C3%A9mon%20x%20ClearDark-Plus.theme.css" download>Download Pokémon × ClearDark+</a>
+      <a class="btn ghost" href="https://github.com/FO-Lighty/ClearDark-Plus">GitHub</a>
+      <a class="btn ghost" href="https://github.com/FO-Lighty/ClearDark-Plus/blob/main/changelog.md">Changelog</a>
+    </div>
+
+    <h2>Install</h2>
+    <ol>
+      <li>Install <strong>BetterDiscord</strong>.</li>
+      <li>Download a <code>.theme.css</code> file above.</li>
+      <li>Open Discord → <strong>User Settings → Themes → Open Themes Folder</strong> and drop the file in.</li>
+      <li>Enable the theme. Every setting (colours, background, frost…) can be tuned at the top of the file.</li>
+    </ol>
+
+    <h2>CSS link</h2>
+    <p><code>https://fo-lighty.github.io/ClearDark-Plus/css/main.css</code></p>
+
+    <h2>Preview</h2>
+    <img class="preview" src="assets/preview/Main_Chat_Area.png" alt="ClearDark+ main chat area">
+
+    <footer>Made by Lighty.Jr — <a href="https://github.com/FO-Lighty/ClearDark-Plus">FO-Lighty/ClearDark-Plus</a></footer>
+  </main>
+</body>
+</html>
