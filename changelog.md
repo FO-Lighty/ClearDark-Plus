@@ -2,6 +2,62 @@
 
 ## Changelog
 
+### Version 3.0.0 (MM/DD/2026)
+
+#### **Legacy Support Notice:** Versions of the theme lower than **version 3.0.0** are no longer supported. A warning banner will appear if your theme is out of date. Please download the latest `.theme.css` file to keep everything working.
+
+* **Frost:** A new frosted glass design — blur and saturation behind the surface, light reflections on the edges and a soft shadow — on popouts, context menus and submenus, modals, the settings window, the chat input, the hover toolbar, the "unsaved changes" bar, the colour picker, the profile widgets and the "Find or start a conversation" button. It is the theme's base design: nothing to set up. Users who want to can still fine-tune it from the new **FROST** section of the `.theme.css` file.
+
+* **Message cards that fit their content:** Message cards now follow the size of the text, the username and the time instead of always taking the full width. Two new behaviour settings:
+
+    - `--message-width`: `fit-content` (default) or `auto` to go back to full width cards.
+
+    - `--message-max-width`: maximum width of the cards (`100%` by default, e.g. `70%` or `800px` for wide screens).
+
+* **Adaptive hover toolbar:** On short messages the toolbar (reactions, reply, forward…) sits next to the card; on long messages it sits on the card's top corner. It never hides the username anymore and never goes under the member list. Adjustable with `--message-toolbar-space`.
+
+* **A new look:** New Kame House background and a matching accent palette:
+
+    - Main color `#3b5cab`, hover color `#7d91c4`.
+
+    - Mentions `#e1986e`, reply accent `#726086`.
+
+    - Danger color `#c55e6d`, with the new `--hsl-danger-color-hover` variable (`#67567a`) for hovered danger buttons.
+
+* **Date separators:** The date now sits in a small frosted card between the two lines.
+
+* **Profiles:** Frosted profile widgets (Favorite Game, Games I Like, Want to Play…), light reflections on the user popout, and frosted popouts for profiles that use a Discord profile frame.
+
+* **Quests:** Quest tiles now use a gradient of the accent colours instead of Discord's grey.
+
+* **Calls:** The hang up and "stop watching" buttons use the danger colour, and only the hovered part changes colour.
+
+* **Discord-related fixes:** Fixed several problems caused by recent Discord updates:
+
+    - Avatar decorations and avatars of replies were misplaced.
+
+    - The hover timestamp of grouped messages was misplaced.
+
+    - The "jump to message" highlight stayed blue after clicking a reply.
+
+    - The image viewer showed a large frame around the picture.
+
+    - The hang up button lost its colour.
+
+* **Backend:**
+
+    - **Updated class map:** Synced the classes map with Discord's latest class names and added the missing ones.
+
+    - **Frost mixins:** New `frost` and `frost-edge` mixins and a `_frost.scss` file, so any surface can be frosted with one line.
+
+    - **Direct deployment:** The `builder.yml` workflow now builds the CSS and deploys GitHub Pages itself, so the theme is live as soon as the build ends (no more one-update delay).
+
+    - **Website:** Added a home page to the GitHub Pages site.
+
+* **Fixed** various bugs.
+
+-----------------------------------------------------------------------------------------------------------
+
 ### Version 2.4.0 (05/03/2026)
 
 #### **Legacy Support Notice:** Versions of the theme lower than **version 2.4.0** are no longer supported. A warning banner will now appear if your theme is out of date. Please ensure you are using the latest version for continued compatibility.
