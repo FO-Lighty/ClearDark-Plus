@@ -8,6 +8,7 @@ on:
       - 'scr/**/*.scss'
       - 'themes/*.theme.css'
       - 'index.html'
+      - 'assets/**'
   workflow_dispatch:
 
 permissions:
