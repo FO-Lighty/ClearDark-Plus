@@ -152,7 +152,10 @@
     .shot.wide { grid-column: 1 / -1; }
 
     dialog {
-      width: min(1200px, 96vw);
+      /* as large as the window allows: full width, or full height for the 1920×1032 previews (+ the caption bar) */
+      width: min(96vw, calc((96vh - 56px) * 1920 / 1032));
+      max-width: none;
+      max-height: 96vh;
       padding: 0;
       border: 0;
       border-radius: 14px;
