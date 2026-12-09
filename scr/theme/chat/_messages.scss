@@ -1,15 +1,18 @@
 @use 'backend' as *;
 
-// BACKGROUND FLASH
+// BACKGROUND FLASH (jump to a message, e.g. by clicking a reply)
+// Discord marks the flash with data-flash="true" on the wrapper, then "false" when it is over.
+// The flash colours the card itself instead of the whole row.
 #{c(chat backgroundFlash)} {
-	&:not([style$="0);"]) {
-		background-color: hsl(from cv('color.main') h s l / 0.3) !important;
-		transition: 200ms ease-out background-color;
+	background-color: transparent !important;
+
+	#{c(chat message)} {
+		transition: 400ms ease background-color;
 	}
 
-	&[style="background-color: rgba(148, 156, 247, 0);"] {
-		background-color: hsl(from cv('color.main') h s l / 0.0) !important;
-		transition: 400ms background-color;
+	&[data-flash="true"] #{c(chat message)} {
+		background-color: hsl(from cv('color.main') h s l / 0.3) !important;
+		transition: 200ms ease-out background-color;
 	}
 }
 
@@ -30,6 +33,18 @@
 	border-radius: var(--message-radius);
 	transition: 300ms ease background-color;
 	backdrop-filter: blur(1px);
+
+	// CARD WIDTH
+	// fit-content: the card follows its content (text, username + time, reply, reactions, embeds...)
+	// auto: full width cards (previous behaviour)
+	width: var(--message-width, fit-content);
+	max-width: var(--message-max-width, 100%);
+	box-sizing: border-box;
+
+	// full width while editing a message, so the edit box stays usable
+	&:has(#{c(chatForm channelTextArea)}) {
+		width: auto;
+	}
 
 	&:not(#{c(chat messageGroupStart)}),
     &#{c(chat compact)} {
@@ -457,7 +472,7 @@
   &:after {
     position: absolute;
     content: " ";
-    width: calc(50% - 60px);
+    width: calc(50% - 80px);
     height: 1px;
     top: 0;
     bottom: 0;
@@ -469,10 +484,16 @@
   &:after { right: 0; }
 }
 
+// date in a small frost card (same style as the chat input), between the two lines.
+// Discord stretches this element: its size is locked to its text.
 #{c(chat divider content)} {
-  width: 120px;
-  padding: 2px 0;
-  background-color: none;
+  @include frost(cv('shading.input.bg'), var(--frost-radius), $shadow: false);
+  box-shadow: var(--frost-edge), 0 0 0 2px cv('shading.input.border');
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  max-width: max-content !important;
+  margin-inline: auto !important;
+  padding: 4px 14px;
   text-align: center;
 }
 
@@ -511,4 +532,65 @@
   &#{c(chat replied contentHovered)} {
     border-color: var(--message-color-hover);
   }
+}
+
+// HOVER TOOLBAR WITH FITTED CARDS
+// When the cards follow their content, the toolbar (quick reactions, reply, forward...)
+// would cover the username and the time. It adapts to the room left on the right of the card:
+// - short card: the toolbar sits on the right of the card, in the free space
+// - long card (not enough room): the toolbar sits ON the card, on its top-right corner,
+//   exactly aligned with its right edge (like Discord), so it never goes under the member list
+// The direct parent of the card (the message list item, whatever its class) is the reference
+// used to measure the free room on the right of the card. If it is not a container,
+// 100cqw falls back to the window width and the toolbar always stays beside the card.
+#{c(chat messageListItem)},
+:is(li, div):has(> #{c(chat message)}) {
+	container-type: inline-size;
+}
+
+@container style(--message-width: fit-content) {
+	// Discord wraps the toolbar in a 0px wide box stuck to the right edge of the card.
+	// It is stretched over the whole card width, so the toolbar can measure the card.
+	#{c(chat message)} #{c(chat buttonContainer)} {
+		top: 0;
+		left: 0;
+		right: 0;
+		width: auto;
+	}
+
+	#{c(chat message)} #{c(chat buttons)} {
+		// --cd-room: free room on the right of the card
+		// (list item width - card margins 68px + 16px - card width)
+		// It is only used in margins and width: there, percentages refer to the card WIDTH.
+		// The values are written as raw strings so Sass does not touch these calculations.
+		--cd-room: calc(100cqw - 84px - 100%);
+		--cd-bar: var(--message-toolbar-space, 240px);
+
+		top: 0;
+		right: auto;
+		left: 0;
+		box-sizing: border-box;
+		// enough room: 100% (right of the card) / not enough: 100% - toolbar width
+		margin-left: #{'clamp(calc(100% - var(--cd-bar)), calc(100% - var(--cd-bar) + (var(--cd-room) - var(--cd-bar)) * 1000), 100%)'};
+		// enough room: 0 (beside the card) / not enough: -24px (on the top edge of the card,
+		// high enough not to cover the reply line)
+		margin-top: #{'clamp(-24px, calc((var(--cd-room) - var(--cd-bar)) * 1000), 0px)'};
+		// enough room: 0 width, the toolbar overflows to the right of the card
+		// not enough: a box as wide as --cd-bar, with the toolbar pushed against its right edge.
+		// "safe" alignment: if the toolbar overflows the box, it starts from the left instead.
+		width: #{'clamp(0px, calc((var(--cd-bar) - var(--cd-room)) * 1000), var(--cd-bar))'};
+		display: flex;
+		justify-content: safe flex-end;
+
+		// the toolbar keeps its own width (the box can be 0px wide)
+		> * {
+			flex-shrink: 0;
+		}
+
+		// transparent bridge between the card and the toolbar, so the hover is not lost.
+		// Discord turns pointer events off on this container: the bridge needs them back.
+		padding-left: 8px;
+		padding-right: 0;
+		pointer-events: auto;
+	}
 }

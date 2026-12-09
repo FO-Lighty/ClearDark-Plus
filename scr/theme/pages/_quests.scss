@@ -9,11 +9,22 @@
 }
 
 // QUESTS
+// Accent gradient: main colour (bottom of the image) -> reply accent (bottom of the tile).
+// Both are darkened so the text on them stays readable.
 #{c(quests tileContainer)} {
-  background: cv('shading.card');
+  --cd-quest-from: hsl(from var(--main-color) h s calc(l * 0.55) / 0.9);
+  --cd-quest-to: hsl(from var(--reply-accent) h s calc(l * 0.55) / 0.9);
+  background: transparent;
+}
+#{c(quests tileHero)} {
+  background: var(--cd-quest-from);
+}
+// same shape as Discord's gradient, in the accent colour instead of grey
+#{c(quests tileOverlay)} {
+  background: linear-gradient(to top, var(--cd-quest-from) 0, color-mix(in srgb, var(--cd-quest-from) 95%, transparent) 20.31%, transparent 100%) !important;
 }
 #{c(quests tileContent)} {
-  background: transparent;
+  background: linear-gradient(to bottom, var(--cd-quest-from), var(--cd-quest-to));
 }
 
 // video modal

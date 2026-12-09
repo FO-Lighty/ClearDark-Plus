@@ -77,22 +77,22 @@
   #{c(bd addonError)} {
     border: 1px solid cv('color.main');
   }
-    // Switches from BetterDiscord settings
+  // Switches from BetterDiscord settings
   #{c(bd switch)} {
     #{c(bd switchBody)} {
       --switch-color: var(--switch-slider-color);
-  
+
       #{c(bd switchHandle)} {
         fill: var(--switch-knob-color);
       }
     }
     input:active + #{c(bd switchBody)} {
       --switch-color: var(--switch-slider-color);
-    } 
+    }
     input:checked + #{c(bd switchBody)} {
       --switch-color: var(--main-color);
       --switch-knob-color: var(--accent-text-color);
-    } 
+    }
     input:checked:active + #{c(bd switchBody)} {
       --switch-color: var(--main-color);
     }
@@ -101,7 +101,7 @@
     opacity: 0.3;
     filter: none;
   }
-  //buttons
+  // buttons
   #{c(bd controls)} {
     #{c(bd button)}#{c(other cv bdSettingsSidebarItemSelected)} {
       background-color: cv('color.main');

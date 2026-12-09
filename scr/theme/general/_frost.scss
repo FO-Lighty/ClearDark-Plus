@@ -1,0 +1,34 @@
+@use 'backend' as *;
+
+// FROST SYSTEM
+// Default values. Users override the first block from their .theme.css file.
+:root {
+  // THESE VARIABLES ARE TO BE EDITED BY THE END USER
+  --frost-blur: 12px;              // blur behind the frost (0px = no blur)
+  --frost-saturation: 140%;        // colours seen through the frost (100% = unchanged)
+  --frost-brightness: 1;           // brightness seen through the frost (< 1 = darker)
+  --frost-tint: 0%;                // how much of --main-color tints the frost (0% = theme shading only)
+  --frost-reflex: 0.6;             // strength of the light reflections on the edges (0 = none)
+  --frost-light-color: hsl(0, 0%, 100%); // colour of the reflections
+  --frost-light-angle: 225deg;     // where the light comes from: 225deg top-left, 270deg top, 315deg top-right
+  --frost-radius: 12px;            // corners of popouts and menus
+  --frost-radius-large: 16px;      // corners of modals and settings
+  --frost-backdrop-blur: 4px;      // blur of the app behind an open modal (0px = none)
+
+  // DO NOT EDIT THESE -- VARIABLES ARE NOT TO BE DISTRIBUTED TO END USER.
+  --frost-filter: blur(var(--frost-blur)) saturate(var(--frost-saturation)) brightness(var(--frost-brightness));
+  // half the blur (profile popouts with a frame)
+  --frost-filter-soft: blur(calc(var(--frost-blur) * 0.5)) saturate(var(--frost-saturation)) brightness(var(--frost-brightness));
+  --frost-lx: cos(var(--frost-light-angle));
+  --frost-ly: sin(var(--frost-light-angle));
+  // Edge reflections, in order: thin outline, bright rim on the lit side,
+  // faint refraction on the opposite side, inner shade that gives the frost its thickness.
+  // (no comments inside the value: Sass copies custom property values as-is)
+  --frost-edge: inset 0 0 0 1px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.12)), inset calc(var(--frost-lx) * -1.5px) calc(var(--frost-ly) * -1.5px) 1px -0.5px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.5)), inset calc(var(--frost-lx) * 1.5px) calc(var(--frost-ly) * 1.5px) 1px -0.5px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.18)), inset calc(var(--frost-lx) * 4px) calc(var(--frost-ly) * 6px) 10px -4px hsl(0 0% 0% / calc(var(--frost-reflex) * 0.45));
+  --frost-drop-shadow: 0 10px 30px hsl(0 0% 0% / 0.35);
+}
+
+// BLUR BEHIND OPEN MODALS
+#{c(main backdrop)} {
+  backdrop-filter: blur(var(--frost-backdrop-blur));
+}

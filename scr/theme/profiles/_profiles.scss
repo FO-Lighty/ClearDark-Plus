@@ -7,6 +7,7 @@
 
 // NO NITRO PROFILE
 #{c(profile userPopout)} {
+  @include frost-edge;
   &:not(#{c(profile customTheme)}) {
     &::before {
       content: '';
@@ -16,7 +17,7 @@
       background: cv('bg.popout.img') cv('bg.popout.pos')/cv('bg.popout.size') no-repeat;
       background-attachment: cv('bg.popout.attach');
       filter: cv('bg.popout.filter');
-      border-radius: 8px;
+      border-radius: var(--frost-radius);
       z-index: -1;
     }
   }
@@ -31,7 +32,7 @@
       background: cv('bg.modal.img') cv('bg.modal.pos')/cv('bg.modal.size') no-repeat;
       background-attachment: cv('bg.modal.attach');
       filter: cv('bg.modal.filter');
-      border-radius: 16px;
+      border-radius: var(--frost-radius-large);
       z-index: -1;
     }
   }
@@ -175,3 +176,22 @@
 #{c(profile modal profile)} {
   border-radius: 15px !important;
 }
+
+// PROFILE WIDGET CARDS (Favorite Game, Games I Like, Want to Play...)
+#{c(profile widgetCard)} {
+  @include frost(cv('shading.card'), var(--custom-application-widget-card-radius, var(--frost-radius)), $shadow: false, $important: true);
+}
+
+// PROFILES WITH A FRAME
+// Discord's profile frames make the popout use the dark background shading.
+// They get a see-through frost background instead (like the chat input), with a lighter blur.
+#{c(profile userPopout)}#{c(profile customFrame)} {
+  @include frost(cv('shading.input.bg'), var(--frost-radius), $shadow: false, $important: true);
+  backdrop-filter: var(--frost-filter-soft) !important;
+
+  // no wallpaper image behind the frost
+  &::before {
+    display: none !important;
+  }
+}
+

@@ -822,6 +822,9 @@ $classes: (
     'red': 'red_K9Xq13',
     'green': 'green_K9Xq13',
     'disconnect': 'disconnect_K9Xq13',
+    // new hang up button: hang up + caret (stop watching the stream...)
+    'fullRegionDropdownButton': 'fullRegionDropdownButton_K9Xq13',
+    'attachedCaretButtonContainer': 'attachedCaretButtonContainer_K9Xq13',
 
     // Grid view only
     'gridRow': 'row_xFRALB',
@@ -1025,6 +1028,7 @@ $classes: (
     'mentionWrapper': 'wrapper_NDaLCQ',
     'messageSelected': 'selected_SY_P2T',
     'buttons': 'buttons_SY_P2T',
+    'buttonContainer': 'buttonContainer_2i8Bfm', // 0px wide box around the hover toolbar
     'popover': 'popover_DpHsW6', // Discord added this 29.4.2026 urgh.... technically it's the same as 'buttonWrapper'
     'buttonsWrapper': 'wrapper_Z0MHyc',
     'button': 'button_Z0MHyc',
@@ -2602,6 +2606,9 @@ $classes: (
 
     'tileContainer': 'container_bvFqCe',
     'tile': 'questTile_e8rJ7m',
+    // top of the tile: hero image + the gradient that blends it into the text
+    'tileHero': 'container_CXA5dw',
+    'tileOverlay': 'overlay_CXA5dw',
     'tileContent': 'container_clpvxq',
     'tileDescription': 'rewardDescriptionContainer_clpvxq',
     'tileQuestName': 'questName_clpvxq',
@@ -3511,6 +3518,10 @@ $classes: (
   // Anything not within a sub-category are used across the other sub-categories.
   // Assuming an un-altered fork/repo, you can see more info within ../pyrite/source/theme/profile/_index.scss
   'profile': (
+      // board widgets (Favorite Game, Games I Like, Want to Play...)
+      'widgetCard': 'container_FNEkcu',
+      // popouts of profiles with a profile frame (decoration around the popout)
+      'customFrame': 'custom-profile-frame',
       // Generic-ish classes
       // default colours are now provided with inline styling.
       'badgeList': 'container_IqWmhA',
@@ -5109,7 +5120,7 @@ $classes: (
     // best way to get this class is to change banner/avi and click gifs
     'focusLock': 'focusLock__KoJTP',
     'root': 'root__KoJTP' 'container_dvN-MP' /* quickswitcher, external links, server notifs */,
-    // modals without their own background (liquid glass must stay off)
+    // modals without their own background (frost must stay off)
     'rootNoBg': 'container_a1DYes',
     'rootTransparent': 'forcedTransparency__8a837',
     'header': 'header__KoJTP',

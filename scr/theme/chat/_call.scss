@@ -31,9 +31,27 @@
   border: none;
   border-radius: 4px;
 }
-#{c(call colorable)} {
-  &#{c(call disconnect)} {
-    background: cv('color.danger');
+// HANG UP / STOP WATCHING BUTTONS
+// standalone buttons (stop watching a stream...): dark red, hover red on hover
+#{c(call colorable)}#{c(call disconnect)} {
+  background-color: cv('color.danger');
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background-color: var(--hsl-danger-color-hover);
+  }
+}
+
+// hang up + caret: the frame is dark red, both parts let it show and get the hover red on hover
+#{c(call fullRegionDropdownButton)}#{c(call disconnect)} {
+  background-color: var(--danger-color);
+
+  #{c(call colorable)}#{c(call disconnect)} {
+    background-color: cv('color.danger');
+
+    &:hover {
+      background-color: var(--hsl-danger-color-hover);
+    }
   }
 }
 

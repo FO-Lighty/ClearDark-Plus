@@ -85,3 +85,15 @@
     }
   }
 }
+
+// FIND OR START A CONVERSATION
+// frosted like the chat input; the outline takes the main colour on hover
+#{c(sidebar private searchBar)} > button {
+  @include frost(cv('shading.input.bg'), var(--frost-radius), $shadow: false, $important: true);
+  box-shadow: var(--frost-edge), 0 0 0 2px cv('shading.input.border') !important;
+  transition: box-shadow 200ms ease;
+
+  &:hover {
+    box-shadow: var(--frost-edge), 0 0 0 2px var(--hsl-main-color) !important;
+  }
+}
