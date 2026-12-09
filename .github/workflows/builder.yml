@@ -5,21 +5,16 @@ on:
     branches:
       - main
     paths:
-      # Se lance quand le SCSS ou les fichiers .theme.css (versions) changent
       - 'scr/**/*.scss'
       - 'themes/*.theme.css'
-      # ...et quand la page d'accueil du site change
       - 'index.html'
-  # Permet aussi de le lancer à la main (onglet Actions > Builder > Run workflow)
   workflow_dispatch:
 
-# Droits nécessaires : commit du CSS (contents) + déploiement de Pages
 permissions:
   contents: write
   pages: write
   id-token: write
 
-# Une seule publication à la fois, sans annuler celle en cours
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -29,21 +24,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Télécharger le code
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # 2. Préparer Node.js pour installer Sass
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # 3. Installer le compilateur Sass
       - name: Install Sass
         run: npm install -g sass
 
-      # 4. Compiler : scr/*.scss -> css/*.css
       - name: Builder CSS
         run: |
           mkdir -p css
@@ -60,7 +51,6 @@ jobs:
           sass scr/PxCD.scss css/PxCD-main.css --load-path=scr --no-source-map
           sass scr/betterdiscord.scss css/additionals.css --load-path=scr --no-source-map
 
-      # 5. Préparer le site (le CSS fraîchement compilé est dans le dossier de travail)
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
@@ -69,8 +59,6 @@ jobs:
         with:
           path: .
 
-      # 6. Garder une copie du CSS compilé dans le dépôt (utile pour l'historique / jsDelivr).
-      #    Le déploiement ne dépend plus de ce commit.
       - name: Commit compiled CSS
         continue-on-error: true
         uses: stefanzweifel/git-auto-commit-action@v5
