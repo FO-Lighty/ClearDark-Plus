@@ -43,7 +43,7 @@ Take a peek at these previews of the theme! These images will give you a glimpse
 
 #### User server info
 
-![preview_2](assets/preview/User_Server_Info.png)
+![preview_2](assets/preview/User_Info_Server.png)
 
 #### User info popout
 
