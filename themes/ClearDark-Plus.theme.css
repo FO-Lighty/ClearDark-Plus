@@ -2,15 +2,15 @@
  * @name ClearDark+
  * @author Lighty.Jr
  * @authorId 975102868564639835
- * @version 3.0.0
+ * @version 3.0.1
  * @description Version 3 of that Translucent Clear Dark Glass Discord theme, now frosted
  * @website https://fo-lighty.github.io/ClearDark-Plus
  * @source https://github.com/FO-Lighty/ClearDark-Plus
  */
 
   /* IMPORT CSS */
-  @import url("https://fo-lighty.github.io/ClearDark-Plus/css/main.css");
-  @import url("https://fo-lighty.github.io/ClearDark-Plus/css/additionals.css");
+  @import url("https://fo-lighty.github.io/ClearDark-Plus/css/v3/main.css");
+  @import url("https://fo-lighty.github.io/ClearDark-Plus/css/v3/additionals.css");
   /* SETTINGS */
 :root {
   /* ACCENT COLORS */
