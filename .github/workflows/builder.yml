@@ -8,6 +8,8 @@ on:
       - 'scr/**/*.scss'
       - 'themes/*.theme.css'
       - 'index.html'
+      - '.github/scripts/**'
+      - 'css/legacy/**'
   workflow_dispatch:
 
 permissions:
@@ -37,7 +39,7 @@ jobs:
 
       - name: Builder CSS
         run: |
-          mkdir -p css
+          mkdir -p css/v3
 
           THEME_VERSION_BASE=$(grep "@version" "themes/ClearDark-Plus.theme.css" | awk '{print $3}')
           THEME_VERSION_SPEC=$(grep "@version" "themes/Pokémon x ClearDark-Plus.theme.css" | awk '{print $3}')
@@ -47,9 +49,15 @@ jobs:
             --latest-stable-version-s: \"$THEME_VERSION_SPEC\";
             }" > scr/_version.scss
 
-          sass scr/main.scss css/main.css --load-path=scr --no-source-map
-          sass scr/PxCD.scss css/PxCD-main.css --load-path=scr --no-source-map
-          sass scr/betterdiscord.scss css/additionals.css --load-path=scr --no-source-map
+          sass scr/main.scss css/v3/main.css --load-path=scr --no-source-map
+          sass scr/PxCD.scss css/v3/PxCD-main.css --load-path=scr --no-source-map
+          sass scr/betterdiscord.scss css/v3/additionals.css --load-path=scr --no-source-map
+
+      - name: Legacy entry points
+        run: |
+          python3 .github/scripts/legacy_gate.py css/v3/main.css css/legacy/main-v2.4.css css/main.css
+          python3 .github/scripts/legacy_gate.py css/v3/PxCD-main.css css/legacy/PxCD-main-v2.4.css css/PxCD-main.css
+          cp css/v3/additionals.css css/additionals.css
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -64,7 +72,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'CSS Version updated'
-          file_pattern: 'css/*.css scr/_version.scss'
+          file_pattern: 'css/*.css css/v3/*.css scr/_version.scss'
           commit_user_name: "Lighty's Compiler Bot"
 
   deploy:
