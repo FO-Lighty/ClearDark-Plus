@@ -24,7 +24,7 @@ Discord gets a sleek, frosted upgrade with ClearDark+ V3! Still clear, dark and 
 The updated source code ```main.css``` :
 
 ```
-https://fo-lighty.github.io/ClearDark-Plus/css/main.css
+https://fo-lighty.github.io/ClearDark-Plus/css/v3/main.css
 ```
 
 <br/>
