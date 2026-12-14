@@ -2,6 +2,16 @@
 
 ## Changelog
 
+### Version 3.0.1 (12/14/2026)
+
+#### **Legacy Support Notice:** Versions of the theme lower than **version 3.0.1** are no longer supported. A warning banner will appear if your theme is out of date. Please download the latest `.theme.css` file to keep everything working.
+
+* **New CSS Directory:** The core theme files are now loaded from a dedicated `css/v3/` endpoint to cleanly separate major versions.
+
+* **Backward Compatibility:** Legacy files remain functional on the old v2.4.x branch without receiving v3 updates or features.
+
+-----------------------------------------------------------------------------------------------------------
+
 ### Version 3.0.0 (12/09/2026)
 
 #### **Legacy Support Notice:** Versions of the theme lower than **version 3.0.0** are no longer supported. A warning banner will appear if your theme is out of date. Please download the latest `.theme.css` file to keep everything working.
