@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/*! Pokémon x ClearDark+ v3.0.0-s by Lighty.Jr */
+/*! Pokémon x ClearDark+ v3.0.1-s by Lighty.Jr */
 @keyframes cv-channel-select {
   from {
     right: 100%;
@@ -4981,7 +4981,7 @@ code {
 
 :root {
   --latest-stable-version: "3.0.1";
-  --latest-stable-version-s: "3.0.0-S";
+  --latest-stable-version-s: "3.0.1-S";
 }
 
 /* Default Variables */
